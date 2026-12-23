@@ -10,10 +10,10 @@ private:
     double minScore;
 
 public:
-    Exam(double minScore_);
+    Exam(std::string n, double w, double minScore_);
     double getMaxScore() const override;
     double contribution(double score) const override;
-    bool isPassing(double score) override;
+    bool isPassing(double score) const override;
 };
 
 #endif

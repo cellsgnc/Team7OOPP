@@ -10,7 +10,7 @@ private:
     double maxScore;
 
 public:
-    Homework(double maxScore);
+    Homework(std::string n, double w, double maxScore_);
     double getMaxScore() const override;
     double contribution(double score) const override;
 };

@@ -2,13 +2,13 @@
 #ifndef GRADINGPOLICY_H
 #define GRADINGPOLICY_H
 
-#include <"Course.h">
+#include <string>
 
 class GradingPolicy
 {
 public:
-    virtual std::string letterFor(average, passed) = 0;
-    virtual ~GradingPolicy() default;
+    virtual std::string letterFor(double average, bool passed) const = 0;
+    virtual ~GradingPolicy() = default;
 };
 
 #endif

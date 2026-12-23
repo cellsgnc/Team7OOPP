@@ -1,7 +1,9 @@
 // Can Karaoğlu / 23.12.2026
 
-#ifndef ASSESMENT_H
-#define ASSESMENT_H
+#ifndef ASSESSMENT_H
+#define ASSESSMENT_H
+
+#include <string>
 
 class Assessment
 {
@@ -10,13 +12,13 @@ private:
     double weight;
 
 public:
-    Assessment();
+    Assessment(std::string name, double weight);
     virtual ~Assessment() = default;
     double getWeight() const;
-    void validateScore(double score);
+    void validateScore(double score) const;
     virtual double getMaxScore() const = 0;
     virtual double contribution(double score) const = 0;
-    virtual bool isPassing(double score);
+    virtual bool isPassing(double score) const;
 };
 
 #endif

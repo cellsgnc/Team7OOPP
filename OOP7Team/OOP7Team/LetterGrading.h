@@ -4,11 +4,11 @@
 
 #include "GradingPolicy.h"
 
-class LetterGrading
+class LetterGrading : public GradingPolicy
 
 {
 public:
-    std::string letterFor(average, passed);
+    std::string letterFor(double average, bool passed) const override;
 };
 
 #endif

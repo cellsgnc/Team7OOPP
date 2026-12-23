@@ -4,7 +4,7 @@
 
 using namespace std;
 
-Homework::Homework(double maxScore_) : maxScore(maxScore_) {}
+Homework::Homework(std::string n, double w, double maxScore_) : Assessment(n, w), maxScore(maxScore_) {}
 
 double Homework::getMaxScore() const
 {

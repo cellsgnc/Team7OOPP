@@ -1,19 +1,18 @@
 // Can Karaoğlu / 23.12.2026
 #include <iostream>
+#include <stdexcept>
 
 #include "Assessment.h"
 
 using namespace std;
 
-Assessment::Assessment()
+Assessment::Assessment(string name_, double weight_) : name(name_)
 {
-    name = "Midterm";
-    weight = //?
-}
-
-Assessment::~Assessment()
-{
-    //?
+    if (weight_ < 0)
+    {
+        throw out_of_range("Invalid weight");
+    }
+    weight = weight_;
 }
 
 double Assessment::getWeight() const
@@ -21,35 +20,15 @@ double Assessment::getWeight() const
     return weight;
 }
 
-void Assessment::validateScore(double score);
+void Assessment::validateScore(double score) const
 {
-
-    if (0 < score && score < getMaxscore())
+    if (0 > score || score > getMaxScore())
     {
-        cout << "Valid score";
-    }
-    else
-    {
-        cout << "Invalid score";
+        throw out_of_range("Invalid score");
     }
 }
 
-bool Assessment::isPassing(double score)
+bool Assessment::isPassing(double score) const
 {
+    return true;
 }
-
-/*
-
- Assessment
-○ Bir dersin notlandırılan bileşenleri için abstract base class.
-○ Önemli attribute’lar:
-▪ name – değerlendirmenin adı (örneğin Midterm).
-▪ weight – değerlendirmenin ortalamadaki yüzdesi (0’dan büyük olmalıdır).
-○ Olası method’lar:
-▪ getMaxScore() – geçerli en yüksek notu döndürür.
-▪ validateScore(score) – not 0 ile getMaxScore() arasında değilse notu reddeder.
-▪ contribution(score) – notun ortalamaya kattığı puanı döndürür.
-▪ isPassing(score) – notun değerlendirmenin asgari koşulunu sağlayıp sağlamadığını
-döndürür (varsayılan olarak true).
-
-*/
