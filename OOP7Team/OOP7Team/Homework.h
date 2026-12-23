@@ -1,4 +1,7 @@
 // Can Karaoğlu / 23.12.2026
+
+// Ödev değerlerinin tutulduğu sınıf (max skor)
+
 #ifndef HOMEWORK_H
 #define HOMEWORK_H
 

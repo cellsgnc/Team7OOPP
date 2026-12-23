@@ -6,6 +6,7 @@ using namespace std;
 
 string LetterGrading::letterFor(double average, bool passed) const
 {
+    // ortalaması kurtarsa bile eğer barajı geçemediği sınavı varsa öğrencinin kalması için bu kontrol yapılır
     if (!passed)
     {
         return "FF";

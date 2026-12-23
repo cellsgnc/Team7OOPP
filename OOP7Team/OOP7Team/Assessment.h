@@ -1,5 +1,7 @@
 // Can Karaoğlu / 23.12.2026
 
+// Exam, Project, Homework için soyut sınıftır Course sınıfında kullanılır
+
 #ifndef ASSESSMENT_H
 #define ASSESSMENT_H
 

@@ -1,4 +1,7 @@
 // Can Karaoğlu / 23.12.2026
+
+// Proje değerlerinin tutulduğu sınıf(bonus limit ekleme)
+
 #ifndef PROJECT_H
 #define PROJECT_H
 

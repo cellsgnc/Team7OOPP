@@ -1,4 +1,7 @@
 // Can Karaoğlu / 23.12.2026
+
+// Sınav değerlerinin tutulduğu sınıf (minimum, maximum puanlar)
+
 #ifndef EXAM_H
 #define EXAM_H
 
