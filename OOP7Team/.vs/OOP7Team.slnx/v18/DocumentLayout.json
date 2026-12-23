@@ -1,0 +1,276 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Exam.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\Exam.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Homework.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\Homework.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Project.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\Project.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\GradingPolicy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\GradingPolicy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\LetterGrading.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\LetterGrading.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\PassFailGrading.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\PassFailGrading.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Assessment.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\Assessment.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Enrollment.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\Enrollment.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Course.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\Course.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Department.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\Department.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Instructor.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\Instructor.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Student.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\Student.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\User.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\User.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\OOP7Team.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{C6E0B891-FEB2-4909-8835-7039E7939C58}|OOP7Team\\OOP7Team.vcxproj|solutionrelative:OOP7Team\\OOP7Team.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PassFailGrading.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\PassFailGrading.h",
+              "RelativeDocumentMoniker": "OOP7Team\\PassFailGrading.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\PassFailGrading.h",
+              "RelativeToolTip": "OOP7Team\\PassFailGrading.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:29:18.66Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LetterGrading.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\LetterGrading.h",
+              "RelativeDocumentMoniker": "OOP7Team\\LetterGrading.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\LetterGrading.h",
+              "RelativeToolTip": "OOP7Team\\LetterGrading.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:28:50.399Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GradingPolicy.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\GradingPolicy.h",
+              "RelativeDocumentMoniker": "OOP7Team\\GradingPolicy.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\GradingPolicy.h",
+              "RelativeToolTip": "OOP7Team\\GradingPolicy.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:28:37.952Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Project.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Project.h",
+              "RelativeDocumentMoniker": "OOP7Team\\Project.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Project.h",
+              "RelativeToolTip": "OOP7Team\\Project.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:28:22.944Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Homework.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Homework.h",
+              "RelativeDocumentMoniker": "OOP7Team\\Homework.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Homework.h",
+              "RelativeToolTip": "OOP7Team\\Homework.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:28:14.696Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Exam.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Exam.h",
+              "RelativeDocumentMoniker": "OOP7Team\\Exam.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Exam.h",
+              "RelativeToolTip": "OOP7Team\\Exam.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:28:04.212Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Assessment.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Assessment.h",
+              "RelativeDocumentMoniker": "OOP7Team\\Assessment.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Assessment.h",
+              "RelativeToolTip": "OOP7Team\\Assessment.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:27:56.254Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Enrollment.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Enrollment.h",
+              "RelativeDocumentMoniker": "OOP7Team\\Enrollment.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Enrollment.h",
+              "RelativeToolTip": "OOP7Team\\Enrollment.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:27:44.195Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Course.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Course.h",
+              "RelativeDocumentMoniker": "OOP7Team\\Course.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Course.h",
+              "RelativeToolTip": "OOP7Team\\Course.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:27:32.587Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Department.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Department.h",
+              "RelativeDocumentMoniker": "OOP7Team\\Department.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Department.h",
+              "RelativeToolTip": "OOP7Team\\Department.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:27:21.075Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Instructor.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Instructor.h",
+              "RelativeDocumentMoniker": "OOP7Team\\Instructor.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Instructor.h",
+              "RelativeToolTip": "OOP7Team\\Instructor.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:27:08.989Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Student.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Student.h",
+              "RelativeDocumentMoniker": "OOP7Team\\Student.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\Student.h",
+              "RelativeToolTip": "OOP7Team\\Student.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:26:56.05Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "User.h",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\User.h",
+              "RelativeDocumentMoniker": "OOP7Team\\User.h",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\User.h",
+              "RelativeToolTip": "OOP7Team\\User.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-23T13:26:37.155Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "OOP7Team.cpp",
+              "DocumentMoniker": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\OOP7Team.cpp",
+              "RelativeDocumentMoniker": "OOP7Team\\OOP7Team.cpp",
+              "ToolTip": "C:\\Users\\cells\\Desktop\\Git\\OOP LAB PROJECT\\OOP7Team\\OOP7Team\\OOP7Team.cpp",
+              "RelativeToolTip": "OOP7Team\\OOP7Team.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-12-23T13:17:40.835Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
