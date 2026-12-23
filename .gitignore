@@ -31,14 +31,93 @@
 *.out
 *.app
 
-# Visual Studio
-.vs/
-x64/
-x86/
-Debug/
-Release/
-*.user
+# Visual Studio - User-specific files
+*.rsuser
 *.suo
-*.vsidx
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
 *.vcxproj.user
 
+# Visual Studio - Cache / Options directory
+.vs/
+
+# Visual Studio - Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+out/
+
+# Visual C++ - IntelliSense & Cache files
+ipch/
+*.ipch
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+*.VC.opendb
+*.vsidx
+
+# Visual Studio - Linker, Debugger & MSBuild artifacts
+*.ilk
+*.pdb
+*.idb
+*.iobj
+*.ipdb
+*.exp
+*.tlog
+*.log
+*.lastbuildstate
+*.unsuccessfulbuild
+*.recipe
+*.FileListAbsolute.txt
+
+# Visual Studio - Profiler, Dumps & Test results
+*.psess
+*.vsp
+*.vspx
+*.sap
+*.dmp
+*.tmp
+TestResults/
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+.history/
+
+# CMake / Build directories (VS & VS Code C++ workflows)
+build/
+CMakeLists.txt.user
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
