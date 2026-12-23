@@ -10,9 +10,9 @@ private:
     double bonusLimit;
 
 public:
-    Project(double bonusLimit_);
-    double getMaxScore() const;
-    double contribution(double score) const;
+    Project(std::string n, double w, double bonusLimit_);
+    double getMaxScore() const override;
+    double contribution(double score) const override;
 };
 
 #endif
