@@ -2,9 +2,11 @@
 
 
 #pragma once
+#include "Instructor.h"
 #include "GradingPolicy.h"
-#include "Assessments.h"
+#include "Assessment.h"
 #include "Enrollment.h"
+#include "CourseStatus.h"
 #include <string>
 #include <vector>
 
