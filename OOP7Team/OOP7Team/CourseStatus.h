@@ -1,4 +1,4 @@
-// Rýdvan Samet Özsu / 23.12.2026
+// RÄ±dvan Samet Ã–zsu / 23.12.2026
 #pragma once
 
 enum class CourseStatus {

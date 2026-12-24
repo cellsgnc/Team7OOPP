@@ -1,6 +1,4 @@
-// Rýdvan Samet Özsu / 23.12.2026
-
-
+// RÄ±dvan Samet Ã–zsu / 23.12.2026
 #pragma once
 #include "Instructor.h"
 #include "GradingPolicy.h"
@@ -20,20 +18,35 @@ private:
 	int credits;
 	int capacity;
 	CourseStatus status;
-	Instructor* Insturctor;
-	vector<Assessment> assessments;
+	Instructor* instructor;
+	vector<Assessment*> assessments;
 	vector<Enrollment> enrollments;
 	GradingPolicy* policy;
 public:
-	int getID() const;
-	void addAssessment(Assessment*);
-	void setPolicy(GradingPolicy*);
-	void enroll(Student*);
-	void drop(int);//parametreyi kontrol et böyle bi class yok
-	void startGrading();
-	void enterScore(int, int, double);//parametreyi kontrol et böyle bi class yok
-	void finalizeGrades();
-	void printGradeList();
-	void printProperties();
-};
+	Course(int courseID, const string& name, int credits, int capacity, Instructor* instructor, GradingPolicy* policy = nullptr);
+	~Course();
 
+	Course(const Course&) = delete;
+	Course& operator=(const Course&) = delete;
+
+	int getID() const;
+	const string& getName() const;
+	int getCredits() const;
+	int getCapacity() const;
+	CourseStatus getStatus() const;
+	Instructor* getInstructor() const;
+	const vector<Assessment*>& getAssessments() const;
+	const vector<Enrollment>& getEnrollments() const;
+	GradingPolicy* getPolicy() const;
+	bool isEnrolled(int studentID) const;
+
+	void addAssessment(Assessment* a);
+	void setPolicy(GradingPolicy* p);
+	void enroll(Student* s);
+	void drop(int studentID);
+	void startGrading();
+	void enterScore(int studentID, int index, double score);
+	void finalizeGrades();
+	void printGradeList() const;
+	void printProperties() const;
+};

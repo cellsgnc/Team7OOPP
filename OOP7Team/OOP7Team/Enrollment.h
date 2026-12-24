@@ -1,5 +1,6 @@
-// Rýdvan Samet Özsu / 23.12.2026
+// RÄ±dvan Samet Ã–zsu / 23.12.2026
 #pragma once
+#include "Assessment.h"
 #include "Student.h"
 #include <vector>
 #include <string>
@@ -14,8 +15,15 @@ private:
 	double average;
 	string letterGrade;
 public:
-	void setScore(int, double);//parametreyi kontrol et böyle bi class yok
-	double calculateAverage(const vector<Assessment*>&);
-	void setLetterGrade(string);
-};
+	Enrollment(Student* student);
+	~Enrollment();
 
+	Student* getStudent() const;
+	const vector<double>& getScores() const;
+	double getAverage() const;
+	const string& getLetterGrade() const;
+
+	void setScore(int index, double score);
+	double calculateAverage(const vector<Assessment*>& assessments);
+	void setLetterGrade(const string& letterGrade);
+};
