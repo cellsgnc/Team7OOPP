@@ -1,10 +1,12 @@
-// Rıdvan Samet Özsu / 24.12.2026
+// Rıdvan Samet Özsu / 26.12.2026
 #include "Course.h"
+#include "Exceptions.h"
 #include <cmath>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
 
+// dersi Open durumunda başlatır ve temel parametreleri kontrol eder
 Course::Course(int courseID, const string& name, int credits, int capacity, Instructor* instructor, GradingPolicy* policy)
 	: courseID(courseID),
 	  name(name),
@@ -14,60 +16,73 @@ Course::Course(int courseID, const string& name, int credits, int capacity, Inst
 	  instructor(instructor),
 	  policy(policy) {
 	if (credits <= 0) {
-		throw invalid_argument("Course credits must be positive");
+		throw SystemException("Ders kredisi pozitif olmalidir.");
 	}
 	if (capacity <= 0) {
-		throw invalid_argument("Course capacity must be positive");
+		throw SystemException("Ders kapasitesi pozitif olmalidir.");
 	}
 	if (instructor == nullptr) {
-		throw invalid_argument("Course instructor cannot be null");
+		throw SystemException("Ogretim elemani bos (nullptr) olamaz.");
 	}
 }
 
+// dersin sahiplendiği değerlendirme ve politika pointer'larını temizler
 Course::~Course() {
 	for (Assessment* a : assessments) {
 		delete a;
 	}
 	assessments.clear();
+	delete policy;
+	policy = nullptr;
 }
 
+// dersin kimliğini döndürür
 int Course::getID() const {
 	return courseID;
 }
 
+// dersin adını döndürür
 const string& Course::getName() const {
 	return name;
 }
 
+// dersin kredisini döndürür
 int Course::getCredits() const {
 	return credits;
 }
 
+// dersin kontenjanını döndürür
 int Course::getCapacity() const {
 	return capacity;
 }
 
+// dersin mevcut durumunu döndürür
 CourseStatus Course::getStatus() const {
 	return status;
 }
 
+// dersi veren öğretim elemanını döndürür
 Instructor* Course::getInstructor() const {
 	return instructor;
 }
 
+// değerlendirme listesini döndürür
 const vector<Assessment*>& Course::getAssessments() const {
 	return assessments;
 }
 
+// derse kayıtlı öğrencilerin listesini döndürür
 const vector<Enrollment>& Course::getEnrollments() const {
 	return enrollments;
 }
 
+// dersin notlandırma politikasını döndürür
 GradingPolicy* Course::getPolicy() const {
 	return policy;
 }
 
-bool Course::isEnrolled(int studentID) const {
+// verilen öğrenci ID'si bu derse kayıtlı mı kontrol eder
+bool Course::hasStudent(int studentID) const {
 	for (const Enrollment& e : enrollments) {
 		if (e.getStudent() != nullptr && e.getStudent()->getID() == studentID) {
 			return true;
@@ -76,14 +91,16 @@ bool Course::isEnrolled(int studentID) const {
 	return false;
 }
 
+// derse yeni değerlendirme ekler (sadece Open durumunda ve toplam ağırlık 100'ü geçmeyecekse)
 void Course::addAssessment(Assessment* a) {
 	if (status != CourseStatus::Open) {
-		throw logic_error("Assessments can only be added while course is Open");
+		throw InvalidCourseStatusException("Degerlendirme yalnizca ders Open durumundayken eklenebilir.");
 	}
 	if (a == nullptr) {
-		throw invalid_argument("Assessment cannot be null");
+		throw SystemException("Degerlendirme bos (nullptr) olamaz.");
 	}
 
+	// mevcut değerlendirmelerin ağırlık toplamını hesapla
 	double totalWeight = 0.0;
 	for (const Assessment* item : assessments) {
 		if (item != nullptr) {
@@ -91,48 +108,58 @@ void Course::addAssessment(Assessment* a) {
 		}
 	}
 
+	// yeni değerlendirmeyle toplam 100'ü aşıyorsa ekleme
 	if (totalWeight + a->getWeight() > 100.0 + 1e-9) {
-		throw logic_error("Total assessment weight cannot exceed 100");
+		throw InvalidWeightException("Degerlendirmelerin toplam agirligi 100'u asamaz.");
 	}
 
 	assessments.push_back(a);
 }
 
+// dersin notlandırma politikasını belirler veya değiştirir (sadece Open durumunda)
 void Course::setPolicy(GradingPolicy* p) {
 	if (status != CourseStatus::Open) {
-		throw logic_error("Grading policy can only be changed while course is Open");
+		throw InvalidCourseStatusException("Notlandirma politikasi yalnizca ders Open durumundayken degistirilebilir.");
 	}
 	if (p == nullptr) {
-		throw invalid_argument("Grading policy cannot be null");
+		throw InvalidPolicyException("Notlandirma politikasi bos (nullptr) olamaz.");
 	}
 
-	policy = p;
+	// eski politika varsa bellek sızıntısı olmaması için sil
+	if (policy != p) {
+		delete policy;
+		policy = p;
+	}
 }
 
+// öğrenciyi derse kaydeder (Open, çift kayıt ve kapasite kontrolleriyle)
 void Course::enroll(Student* s) {
 	if (status != CourseStatus::Open) {
-		throw logic_error("Enrollment is only allowed while course is Open");
+		throw InvalidCourseStatusException("Derse kayit yalnizca ders Open durumundayken yapilabilir.");
 	}
 	if (s == nullptr) {
-		throw invalid_argument("Student cannot be null");
+		throw StudentNotFoundException("Gecersiz ogrenci (nullptr).");
 	}
 
+	// aynı öğrenci ikinci kez kaydedilemez
 	for (const Enrollment& e : enrollments) {
 		if (e.getStudent() != nullptr && e.getStudent()->getID() == s->getID()) {
-			throw logic_error("Student is already enrolled in this course");
+			throw DuplicateEnrollmentException("Ogrenci bu derse zaten kayitli.");
 		}
 	}
 
+	// kapasite doluysa kayıt reddedilir
 	if (static_cast<int>(enrollments.size()) >= capacity) {
-		throw logic_error("Course capacity is full");
+		throw CapacityExceededException("Ders kapasitesi dolu, kayit yapilamaz.");
 	}
 
 	enrollments.push_back(Enrollment(s));
 }
 
+// öğrenciyi dersten çıkarır (sadece Open durumunda)
 void Course::drop(int studentID) {
 	if (status != CourseStatus::Open) {
-		throw logic_error("Dropping is only allowed while course is Open");
+		throw InvalidCourseStatusException("Dersten cikma yalnizca ders Open durumundayken yapilabilir.");
 	}
 
 	for (auto it = enrollments.begin(); it != enrollments.end(); ++it) {
@@ -142,15 +169,16 @@ void Course::drop(int studentID) {
 		}
 	}
 
-	throw invalid_argument("Student is not enrolled in this course");
+	throw StudentNotFoundException("Ogrenci bu derse kayitli degil.");
 }
 
+// not girişini başlatır (Open -> Grading); politika atanmış ve toplam ağırlık tam 100 olmalı
 void Course::startGrading() {
 	if (status != CourseStatus::Open) {
-		throw logic_error("Grading can only start from Open status");
+		throw InvalidCourseStatusException("Not girisi yalnizca Open durumundaki derslerde baslatilabilir.");
 	}
 	if (policy == nullptr) {
-		throw logic_error("Grading policy must be set before starting grading");
+		throw InvalidPolicyException("Not girisine baslamadan once notlandirma politikasi belirlenmelidir.");
 	}
 
 	double totalWeight = 0.0;
@@ -160,26 +188,34 @@ void Course::startGrading() {
 		}
 	}
 
+	// toplam ağırlık tam 100 değilse not girişine geçilemez
 	if (fabs(totalWeight - 100.0) > 1e-9) {
-		throw logic_error("Total assessment weight must be exactly 100 to start grading");
+		throw InvalidWeightException("Not girisinin baslayabilmesi icin toplam agirlik tam 100 olmalidir.");
 	}
 
 	status = CourseStatus::Grading;
 }
 
+// öğrencinin ilgili değerlendirmedeki notunu doğrular ve kaydeder (sadece Grading durumunda)
 void Course::enterScore(int studentID, int index, double score) {
 	if (status != CourseStatus::Grading) {
-		throw logic_error("Scores can only be entered while course is in Grading status");
+		throw InvalidCourseStatusException("Not girisi yalnizca ders Grading durumundayken yapilabilir.");
 	}
 	if (index < 0 || static_cast<size_t>(index) >= assessments.size()) {
-		throw out_of_range("Invalid assessment index");
+		throw InvalidScoreException("Gecersiz degerlendirme indeksi.");
 	}
 	if (assessments[index] == nullptr) {
-		throw logic_error("Assessment entry is null");
+		throw SystemException("Degerlendirme kaydi gecersiz (nullptr).");
 	}
 
-	assessments[index]->validateScore(score);
+	// notun 0 ile getMaxScore() arasında olduğunu değerlendirme sınıfına doğrulat
+	try {
+		assessments[index]->validateScore(score);
+	} catch (const out_of_range&) {
+		throw InvalidScoreException("Girilen not gecerli aralik disinda.");
+	}
 
+	// öğrenciyi bulup notu kaydet
 	for (Enrollment& e : enrollments) {
 		if (e.getStudent() != nullptr && e.getStudent()->getID() == studentID) {
 			e.setScore(index, score);
@@ -187,20 +223,22 @@ void Course::enterScore(int studentID, int index, double score) {
 		}
 	}
 
-	throw invalid_argument("Student is not enrolled in this course");
+	throw StudentNotFoundException("Ogrenci bu derse kayitli degil.");
 }
 
+// tüm öğrencilerin ortalamalarını ve harf notlarını hesaplar (Grading -> Finalized)
 void Course::finalizeGrades() {
 	if (status != CourseStatus::Grading) {
-		throw logic_error("Grades can only be finalized from Grading status");
+		throw InvalidCourseStatusException("Notlar yalnizca Grading durumundayken kesinlestirilebilir.");
 	}
 	if (policy == nullptr) {
-		throw logic_error("Grading policy is not set");
+		throw InvalidPolicyException("Ders icin notlandirma politikasi belirlenmemis.");
 	}
 
 	for (Enrollment& e : enrollments) {
 		double avg = e.calculateAverage(assessments);
 
+		// tüm değerlendirmelerin geçme şartı (ör. Exam minScore) kontrol edilir
 		bool passed = true;
 		const vector<double>& scores = e.getScores();
 		for (size_t i = 0; i < assessments.size(); ++i) {
@@ -211,12 +249,14 @@ void Course::finalizeGrades() {
 			}
 		}
 
+		// dersin politikasına göre harf notunu (veya YT/YZ) ata
 		e.setLetterGrade(policy->letterFor(avg, passed));
 	}
 
 	status = CourseStatus::Finalized;
 }
 
+// derse kayıtlı tüm öğrencilerin notlarını, ortalamalarını ve harf notlarını tablo olarak yazdırır
 void Course::printGradeList() const {
 	string statusText = "Acik";
 	if (status == CourseStatus::Grading) {
@@ -255,6 +295,47 @@ void Course::printGradeList() const {
 	}
 }
 
+// tek bir öğrencinin bu dersteki notlarını, ortalamasını ve harf notunu yazdırır
+void Course::printStudentGrade(int studentID) const {
+	for (const Enrollment& e : enrollments) {
+		if (e.getStudent() != nullptr && e.getStudent()->getID() == studentID) {
+			string statusText = "Acik";
+			if (status == CourseStatus::Grading) {
+				statusText = "Not Girisi";
+			} else if (status == CourseStatus::Finalized) {
+				statusText = "Kesinlesti";
+			}
+
+			cout << courseID << " - " << name << " (" << credits << " kredi, " << statusText << ")\n";
+			cout << fixed << setprecision(2);
+
+			const vector<double>& scores = e.getScores();
+			cout << "  Notlar: ";
+			if (assessments.empty()) {
+				cout << "-";
+			} else {
+				for (size_t i = 0; i < assessments.size(); ++i) {
+					double score = (i < scores.size()) ? scores[i] : 0.0;
+					if (i > 0) {
+						cout << " | ";
+					}
+					cout << "Deg " << (i + 1) << ": " << score;
+				}
+			}
+
+			if (status == CourseStatus::Finalized) {
+				cout << " | Ortalama: " << e.getAverage() << " | Harf: " << e.getLetterGrade() << "\n";
+			} else {
+				cout << " | Ortalama: - | Harf: -\n";
+			}
+			return;
+		}
+	}
+
+	throw StudentNotFoundException("Ogrenci bu derse kayitli degil.");
+}
+
+// dersin temel bilgilerini (ID, ad, kredi, kontenjan, hoca, durum) tek satırda yazdırır
 void Course::printProperties() const {
 	string statusText = "Acik";
 	if (status == CourseStatus::Grading) {

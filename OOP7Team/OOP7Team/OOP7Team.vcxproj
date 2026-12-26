@@ -152,11 +152,13 @@
     <ClCompile Include="PassFailGrading.cpp" />
     <ClCompile Include="Project.cpp" />
     <ClCompile Include="Student.cpp" />
+    <ClCompile Include="TestCourse.cpp" />
     <ClCompile Include="User.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Assessment.h" />
     <ClInclude Include="Course.h" />
+    <ClInclude Include="CourseStatus.h" />
     <ClInclude Include="Department.h" />
     <ClInclude Include="Enrollment.h" />
     <ClInclude Include="Exam.h" />
