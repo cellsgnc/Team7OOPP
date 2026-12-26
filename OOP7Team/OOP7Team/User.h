@@ -16,7 +16,7 @@ class Department;
 	std::string password;
 
 	public:
-		User(int userID, const std::string& name, const std::string& username, const std::string& password);
+		User(int userID, const std::string& name, const std::string& username, const std::string& password); //
 
 			virtual	~User();
 			int getID() const;

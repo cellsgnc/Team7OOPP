@@ -197,9 +197,7 @@ void Instructor::showMenu(Department& dept) {
 
                 std::vector<Assessment*> liste = ders->getAssessments();
                 for (int i = 0; i < (int)liste.size(); i++) {
-                    std::cout << i << ") " << liste[i]->getName()
-                        << " (en fazla " << liste[i]->getMaxScore() << ")"
-                        << std::endl;
+                    std::cout << i << ") Degerlendirme " << (i + 1)<< " (%" << liste[i]->getWeight()<< ", en fazla " << liste[i]->getMaxScore() << ")"<< std::endl;
                 }
 
                 int ogrNo, sira;

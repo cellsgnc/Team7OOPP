@@ -1,3 +1,7 @@
+
+// Talha Yaþar
+// Tarih: 24.12.2026
+
 #include "User.h"
 
 #include <string>
@@ -6,7 +10,7 @@
 User::User(int userID, const std::string& name, const std::string& username, const std::string& password)
 	:userID(userID), name(name), username(username), password(password)
 {
-	if (userID < 0)
+	if (userID <= 0)
 		throw std::invalid_argument("UserID has to be positive number. Please enter positive number");
 	if (name.empty())
 		throw std::invalid_argument("Name blank has to be filled,Please fill the name blank.");

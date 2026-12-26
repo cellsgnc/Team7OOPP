@@ -36,7 +36,7 @@ void Student::setMaxCredits(int maxCredits) {
 }
 
 std::string Student::getRole() const {
-	return "Öðrenci";
+	return "Student";
 }
 
 void Student::printProperties() const {
@@ -70,7 +70,7 @@ void Student::showMenu(Department& dept) {
       continue;
   }
   try {
-      switch (secim)
+      switch (secim){
        case 1: {
           std::vector<Course*> dersler = dept.getCourses();
 
@@ -134,13 +134,11 @@ void Student::showMenu(Department& dept) {
                        if (k < (int)notlar.size()) {
                            not_ = notlar[k];
                        }
-                       std::cout << "  " << degerlendirmeler[k]->getName()
-                           << ": " << not_ << std::endl;
+                       std::cout << "  Degerlendirme " << (k + 1)<< " (%" << degerlendirmeler[k]->getWeight() << "): " << not_ << std::endl;
                    }
 
                    if (ders->getStatus() == CourseStatus::Finalized) {
-                       std::cout << "  Ortalama: " << kayitlar[j].getAverage()
-                           << "  Harf: " << kayitlar[j].getLetterGrade()
+                       std::cout << "  Ortalama: " << kayitlar[j].getAverage()<< "  Harf: " << kayitlar[j].getLetterGrade()
                            << std::endl;
                    }
                    else {
