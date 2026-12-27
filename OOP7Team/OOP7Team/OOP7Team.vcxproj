@@ -148,6 +148,7 @@
     <ClCompile Include="Homework.cpp" />
     <ClCompile Include="Instructor.cpp" />
     <ClCompile Include="LetterGrading.cpp" />
+    <ClCompile Include="Menu.cpp" />
     <ClCompile Include="OOP7Team.cpp" />
     <ClCompile Include="PassFailGrading.cpp" />
     <ClCompile Include="Project.cpp" />
@@ -162,10 +163,12 @@
     <ClInclude Include="Department.h" />
     <ClInclude Include="Enrollment.h" />
     <ClInclude Include="Exam.h" />
+    <ClInclude Include="Exceptions.h" />
     <ClInclude Include="GradingPolicy.h" />
     <ClInclude Include="Homework.h" />
     <ClInclude Include="Instructor.h" />
     <ClInclude Include="LetterGrading.h" />
+    <ClInclude Include="Menu.h" />
     <ClInclude Include="PassFailGrading.h" />
     <ClInclude Include="Project.h" />
     <ClInclude Include="Student.h" />
