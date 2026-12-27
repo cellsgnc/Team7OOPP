@@ -1,6 +1,6 @@
-
-//Talha Ya�ar
-//Tarih: 23.12.2026
+// Talha Yaşar
+// Tarih: 23.12.2026
+// User sınıfından türeyen öğrenci sınıfı
 
 #ifndef STUDENT_H
 #define STUDENT_H
@@ -9,18 +9,24 @@
 
 class Student : public User {
 private:
-	int maxCredits;
+    int maxCredits; // dönemde alınabilecek max kredi
+
 public:
-	Student(int userID, const std::string& name, const std::string& username, const std::string& password, int maxCredits = 30);
-	
-	~Student() override;
+    // varsayılan max kredi 30
+    Student(int userID, const std::string& name,
+            const std::string& username, const std::string& password,
+            int maxCredits = 30);
 
-	int getMaxCredits() const;
-	void setMaxCredits(int maxCredits);
+    ~Student() override;
 
-	std::string getRole() const override;
-	void showMenu(Department& dept) override;
-	void printProperties() const override;
+    // getter ve setter
+    int getMaxCredits() const;
+    void setMaxCredits(int maxCredits);
+
+    // User'dan override edilen fonksiyonlar
+    std::string getRole() const override;
+    void showMenu(Department& dept) override;
+    void printProperties() const override;
 };
 
-#endif //STUDENT_H
+#endif // STUDENT_H
