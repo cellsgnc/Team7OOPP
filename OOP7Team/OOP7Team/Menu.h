@@ -19,22 +19,22 @@ class Menu {
 private:
     Department& department; // Sistemdeki kullanici ve derslere erisim icin bolum referansi
 
-    // Guvenli konsol okuma yardimci fonksiyonlari
+    // girdi okuyucular:
     int readInt(const std::string& prompt) const;
     double readDouble(const std::string& prompt) const;
     std::string readString(const std::string& prompt) const;
     std::string readLine(const std::string& prompt) const;
 
-    // Ana menu islemleri
+    // Ana menü:
     void handleLogin();
     void listAllCourses() const;
 
-    // Ogrenci menu yardimci islemleri
+    // öğrenci menu:
     void handleEnrollCourse(Student* student);
     void handleDropCourse(Student* student);
     void showStudentCoursesAndGrades(Student* student) const;
 
-    // Ogretim elemani menu yardimci islemleri
+    // öğretici menü:
     Course* selectInstructorCourse(Instructor* instructor) const;
     void showInstructorCourses(Instructor* instructor) const;
     void handleAddAssessment(Instructor* instructor);
@@ -46,9 +46,9 @@ private:
 
 public:
     // Yapici fonksiyon: Menu yalnizca mevcut bir Department nesnesi ile calisir
-    explicit Menu(Department& dept);
+    Menu(Department& dept);
 
-    // Uygulamanin ana dongusunu baslatir (Ana Menu)
+    // ana döngü:
     void run();
 
     // Rol bazli menuler (Student::showMenu ve Instructor::showMenu icinden de cagrilabilir)

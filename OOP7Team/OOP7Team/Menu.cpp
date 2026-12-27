@@ -22,7 +22,7 @@
 
 Menu::Menu(Department& dept) : department(dept) {}
 
-// ---------------- Guvenli Girdi Okuma Yardimcilari ----------------
+//Girdi okuyucular:
 
 int Menu::readInt(const std::string& prompt) const {
     std::cout << prompt;
@@ -30,7 +30,7 @@ int Menu::readInt(const std::string& prompt) const {
     if (!(std::cin >> value)) {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        throw InvalidInputException("Gecersiz tam sayi girisi.");
+        throw InvalidInputException("Gecersiz tam sayi girisi   .");
     }
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     return value;
@@ -70,7 +70,7 @@ std::string Menu::readLine(const std::string& prompt) const {
     return value;
 }
 
-// ---------------- Ana Menu ----------------
+// Ana menü:
 
 void Menu::run() {
     bool running = true;
@@ -141,7 +141,7 @@ void Menu::listAllCourses() const {
     }
 }
 
-// ---------------- Ogrenci Menusu ----------------
+// Öğrenci Menü:
 
 void Menu::showStudentMenu(Student* student) {
     if (student == nullptr) {
@@ -239,7 +239,7 @@ void Menu::showStudentCoursesAndGrades(Student* student) const {
     }
 }
 
-// ---------------- Ogretim Elemani Menusu ----------------
+// Öğretici Menü:
 
 void Menu::showInstructorMenu(Instructor* instructor) {
     if (instructor == nullptr) {
