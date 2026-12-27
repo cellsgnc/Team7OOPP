@@ -19,6 +19,9 @@ class Menu {
 private:
     Department& department; // Sistemdeki kullanici ve derslere erisim icin bolum referansi
 
+    //ekran temizleyici:
+    void clearScreen() const;
+
     // girdi okuyucular:
     int readInt(const std::string& prompt) const;
     double readDouble(const std::string& prompt) const;
