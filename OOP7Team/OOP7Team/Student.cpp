@@ -85,7 +85,7 @@ void Student::showMenu(Department& dept) {
   // Department veya Course metotlarından hata fırlatılırsa program çökmesin diye try-catch içinde çalıştırıyoruz
   try {
       switch (secim){
-       // 1: Bölümde açılan bütün dersleri ekrana listeler
+       // Bölümde açılan bütün dersleri ekrana listeler
        case 1: {
           std::vector<Course*> dersler = dept.getCourses();
 
@@ -101,7 +101,7 @@ void Student::showMenu(Department& dept) {
           break;
       }
 
-       // 2: Girilen ders ID'sine göre öğrenciyi derse kaydeder
+      // Girilen ders ID'sine göre öğrenciyi derse kaydeder
        case 2: {
          int dersID;
          std::cout << "Ders kimligi: ";
@@ -116,7 +116,7 @@ void Student::showMenu(Department& dept) {
          break;
             }
 
-       // 3: Öğrencinin kayıtlı olduğu dersi bırakmasını sağlar
+       // Öğrencinin kayıtlı olduğu dersi bırakmasını sağlar
        case 3: {
          int dersID;
          std::cout << "Birakilacak ders kimligi: ";
@@ -133,7 +133,7 @@ void Student::showMenu(Department& dept) {
                 break;
             }
 
-       // 4: Öğrencinin kayıtlı olduğu dersleri, değerlendirme notlarını ve varsa harf notunu gösterir
+       // Öğrencinin kayıtlı olduğu dersleri, değerlendirme notlarını ve harf notunu (eğer varsa) gösterir
        case 4: {
            std::vector<Course*> dersler = dept.getCourses();
            // Öğrencinin en az bir derse kayıtlı olup olmadığını takip etmek için
@@ -167,7 +167,7 @@ void Student::showMenu(Department& dept) {
                        std::cout << "  Degerlendirme " << (k + 1)<< " (%" << degerlendirmeler[k]->getWeight() << "): " << not_ << std::endl;
                    }
 
-                   // Ortalama ve harf notu sadece ders kesinleştiğinde (Finalized) gösterilir.
+                   // Ortalama ve harf notu sadece ders kesinleştiğinde gösterilir.
                    if (ders->getStatus() == CourseStatus::Finalized) {
                        std::cout << "  Ortalama: " << kayitlar[j].getAverage()<< "  Harf: " << kayitlar[j].getLetterGrade()
                            << std::endl;
@@ -183,12 +183,12 @@ void Student::showMenu(Department& dept) {
            }
            break;
        }
-       // 5: Menüden çıkış yapar ve oturumu kapatır.
+       // 5: Menüden çıkış yapma
        case 5:
         std::cout << "Oturum kapatildi." << std::endl;
          break;
 
-         // 1-5 dışında bir sayı girilirse uyar. Uymazsa bu çıktı görülür.
+         // Kişi geçersiz seçim yapınca alınacak output
          default:
                 std::cout << "Gecersiz secim!" << std::endl;
             }

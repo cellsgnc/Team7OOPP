@@ -179,7 +179,7 @@ void Instructor::showMenu(Department& dept) {
                 break;
             }
 
-            // 3: Seçilen dersin notlandırma politikasını (Harf Notu / YT-YZ) değiştirir
+           Seçilen dersin notlandırma politikasını (Harf Notu / YT-YZ) değiştirir
             case 3: {
                 Course* ders = kendiDersiniBul(dept, this);
 
@@ -200,7 +200,7 @@ void Instructor::showMenu(Department& dept) {
                     throw std::invalid_argument("Gecersiz politika secimi.");
                 }
 
-                // Politika ataması başarısız olursa  belleği temizleyip hatayı yukarı ilet.
+                // Politika ataması başarısız olursa  belleği temizleyip hatayı yukarı iletir.
                 try {
                     ders->setPolicy(politika);
                     std::cout << "Politika degistirildi." << std::endl;
@@ -212,7 +212,7 @@ void Instructor::showMenu(Department& dept) {
                 break;
             }
 
-            // 4: Dersi Open durumundan Grading durumuna geçirir 
+           // Dersi Open durumundan Grading durumuna geçirir 
             case 4: {
                 Course* ders = kendiDersiniBul(dept, this);
                 ders->startGrading();
@@ -220,7 +220,7 @@ void Instructor::showMenu(Department& dept) {
                 break;
             }
 
-            // 5: Seçilen derste bir öğrencinin belirli bir değerlendirmedeki notunu kaydeder
+          // Seçilen derste bir öğrencinin belirli bir değerlendirmedeki notunu kaydeder
             case 5: {
                 Course* ders = kendiDersiniBul(dept, this);
 
@@ -239,13 +239,13 @@ void Instructor::showMenu(Department& dept) {
                 std::cout << "Not: ";
                 std::cin >> not_;
 
-                // Durum (Grading), aralık ve öğrenci kayıt kontrolleri Course::enterScore içinde yapılır
+                // Durum,aralık ve öğrenci kayıt kontrolleri Course::enterScore içinde yapılır
                 ders->enterScore(ogrNo, sira, not_);
                 std::cout << "Not kaydedildi." << std::endl;
                 break;
             }
 
-            // 6: Ortalamaları ve harf notlarını hesaplayıp dersi Finalized durumuna alır.
+            // Ortalamaları ve harf notlarını hesaplama ve notları kesinleştirme 
             case 6: {
                 Course* ders = kendiDersiniBul(dept, this);
                 ders->finalizeGrades();
@@ -253,19 +253,19 @@ void Instructor::showMenu(Department& dept) {
                 break;
             }
 
-            // 7: Dersteki tüm öğrencilerin notlarını, ortalamalarını ve harf notlarını tablo halinde yazdırır.
+            // Dersteki tüm öğrencilerin notlarını, ortalamalarını ve harf notlarını tablo halinde yazdırır.
             case 7: {
                 Course* ders = kendiDersiniBul(dept, this);
                 ders->printGradeList();
                 break;
             }
 
-            // 8: Menüden çıkış yapar ve oturumu kapatır.
+         // Menüden çıkış yapma
             case 8:
                 std::cout << "Oturum kapatildi." << std::endl;
                 break;
 
-            // Geçerli aralık (1-8) dışındaki seçimlerde uyar.
+            // Kişi geçersiz seçim yapınca alınacak output
             default:
                 std::cout << "Gecersiz secim!" << std::endl;
             }
