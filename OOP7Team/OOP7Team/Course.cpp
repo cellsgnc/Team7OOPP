@@ -268,7 +268,8 @@ void Course::printGradeList() const {
 	cout << courseID << " " << name << " (" << statusText << ")\n";
 	cout << left << setw(8) << "No" << setw(20) << "Ad Soyad";
 	for (size_t i = 0; i < assessments.size(); ++i) {
-		cout << right << setw(10) << ("Deg " + to_string(i + 1));
+		string colName = (assessments[i] != nullptr) ? assessments[i]->getName() : ("Deg " + to_string(i + 1));
+		cout << right << setw(10) << colName;
 	}
 	cout << right << setw(11) << "Ortalama" << setw(8) << "Harf" << "\n";
 
@@ -319,7 +320,8 @@ void Course::printStudentGrade(int studentID) const {
 					if (i > 0) {
 						cout << " | ";
 					}
-					cout << "Deg " << (i + 1) << ": " << score;
+					string aName = (assessments[i] != nullptr) ? assessments[i]->getName() : ("Deg " + to_string(i + 1));
+					cout << aName << ": " << score;
 				}
 			}
 
