@@ -36,3 +36,9 @@ bool Assessment::isPassing(double score) const
 {
     return true;
 }
+
+// hangi sınav olduğunu döndürme fonksiyonu "midterm", "finaller" vs.
+string Assessment::getName() const
+{
+    return name;
+}

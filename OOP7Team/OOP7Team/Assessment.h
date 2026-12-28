@@ -21,6 +21,7 @@ public:
     virtual double getMaxScore() const = 0;
     virtual double contribution(double score) const = 0;
     virtual bool isPassing(double score) const;
+    std::string getName() const;
 };
 
 #endif
