@@ -179,7 +179,7 @@ void Instructor::showMenu(Department& dept) {
                 break;
             }
 
-           Seçilen dersin notlandırma politikasını (Harf Notu / YT-YZ) değiştirir
+          // Seçilen dersin notlandırma politikasını (Harf Notu / YT-YZ) değiştirir
             case 3: {
                 Course* ders = kendiDersiniBul(dept, this);
 
