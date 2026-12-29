@@ -1,4 +1,4 @@
-// Rıdvan Samet Özsu / 26.12.2026
+// Rıdvan Samet Özsu / 29.12.2026
 #include "Course.h"
 #include "Exceptions.h"
 #include <cmath>
@@ -267,9 +267,14 @@ void Course::printGradeList() const {
 
 	cout << courseID << " " << name << " (" << statusText << ")\n";
 	cout << left << setw(8) << "No" << setw(20) << "Ad Soyad";
+	vector<int> colWidths(assessments.size(), 10);
 	for (size_t i = 0; i < assessments.size(); ++i) {
 		string colName = (assessments[i] != nullptr) ? assessments[i]->getName() : ("Deg " + to_string(i + 1));
-		cout << right << setw(10) << colName;
+		int w = static_cast<int>(colName.size()) + 2;
+		if (w > colWidths[i]) {
+			colWidths[i] = w;
+		}
+		cout << right << setw(colWidths[i]) << colName;
 	}
 	cout << right << setw(11) << "Ortalama" << setw(8) << "Harf" << "\n";
 
@@ -284,7 +289,7 @@ void Course::printGradeList() const {
 		const vector<double>& scores = e.getScores();
 		for (size_t i = 0; i < assessments.size(); ++i) {
 			double score = (i < scores.size()) ? scores[i] : 0.0;
-			cout << right << setw(10) << score;
+			cout << right << setw(colWidths[i]) << score;
 		}
 
 		if (status == CourseStatus::Finalized) {

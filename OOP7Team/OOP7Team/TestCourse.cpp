@@ -1,8 +1,9 @@
-// Rıdvan Samet Özsu / 26.12.2026
-// Course ve Enrollment sınıflarını denemek için test dosyası
+// Rıdvan Samet Özsu / 29.12.2026
+// Course, Enrollment ve CourseStatus sınıfları için birim test dosyası
 
 #include <iostream>
 #include <cmath>
+#include <string>
 #include "Course.h"
 #include "CourseStatus.h"
 #include "Enrollment.h"
@@ -17,246 +18,139 @@
 
 using namespace std;
 
+int gecen = 0;
+int kalan = 0;
+
+void testKontrol(bool kosul, const string& ad) {
+	if (kosul) {
+		cout << "[GECTI] " << ad << "\n";
+		gecen++;
+	} else {
+		cout << "[KALDI] " << ad << "\n";
+		kalan++;
+	}
+}
+
+template <typename HataTuru, typename Fonksiyon>
+void hataKontrol(Fonksiyon fn, const string& ad) {
+	try {
+		fn();
+		cout << "[KALDI] " << ad << " (Beklenen hata firlatilmadi)\n";
+		kalan++;
+	}
+	catch (const HataTuru& e) {
+		cout << "[GECTI] " << ad << " (Hata: " << e.what() << ")\n";
+		gecen++;
+	}
+	catch (const exception& e) {
+		cout << "[KALDI] " << ad << " (Yanlis hata turu: " << e.what() << ")\n";
+		kalan++;
+	}
+}
+
 int main() {
+	cout << "===== 2. Kisi Birim Testleri (CourseStatus, Enrollment, Course) =====\n\n";
+
 	Instructor inst(1, "Ahmet Yilmaz", "ayilmaz", "1234", "Dr.");
 	Student s1(1001, "Ali Kaya", "akaya", "12345", 30);
 	Student s2(1002, "Ayse Demir", "ademir", "12345", 30);
 	Student s3(1003, "Mehmet Can", "mcan", "12345", 30);
 
-	// hatalı constructor çağrıları
-	try {
-		Enrollment e(nullptr);
-		cout << "HATA: Enrollment nullptr kabul etti\n";
-	}
-	catch (const StudentNotFoundException&) {}
+	cout << "--- 1. Constructor ve Baslangic Dogrulamalari ---\n";
+	hataKontrol<StudentNotFoundException>([&]() { Enrollment e(nullptr); }, "Enrollment(nullptr) reddi");
+	hataKontrol<SystemException>([&]() { Course hatali(101, "Test", 0, 2, &inst); }, "Course credits <= 0 reddi");
+	hataKontrol<SystemException>([&]() { Course hatali(101, "Test", 4, 0, &inst); }, "Course capacity <= 0 reddi");
+	hataKontrol<SystemException>([&]() { Course hatali(101, "Test", 4, 2, nullptr); }, "Course instructor == nullptr reddi");
 
-	try {
-		Course hatali(101, "Test", 0, 2, &inst);
-		cout << "HATA: 0 kredi kabul edildi\n";
-	}
-	catch (const SystemException&) {}
-
-	try {
-		Course hatali(101, "Test", 4, 0, &inst);
-		cout << "HATA: 0 kapasite kabul edildi\n";
-	}
-	catch (const SystemException&) {}
-
-	try {
-		Course hatali(101, "Test", 4, 2, nullptr);
-		cout << "HATA: nullptr hoca kabul edildi\n";
-	}
-	catch (const SystemException&) {}
-
-	// ders kurulumu
 	Course oop(101, "Nesne Tabanli Programlama I", 4, 2, &inst);
-	if (oop.getID() != 101 || oop.getCredits() != 4 || oop.getStatus() != CourseStatus::Open) {
-		cout << "HATA: ders baslangic degerleri yanlis\n";
-	}
+	testKontrol(oop.getID() == 101 && oop.getCredits() == 4 && oop.getStatus() == CourseStatus::Open,
+		"Course baslangic degerleri (ID=101, Kredi=4, Durum=Open)");
 
-	// politika yokken not girişi başlamamalı
-	try {
-		oop.startGrading();
-		cout << "HATA: politika olmadan startGrading calisti\n";
-	}
-	catch (const InvalidPolicyException&) {}
-
-	try {
-		oop.setPolicy(nullptr);
-		cout << "HATA: nullptr politika kabul edildi\n";
-	}
-	catch (const InvalidPolicyException&) {}
-
+	cout << "\n--- 2. Politika ve Agirlik (Toplam 100) Kurallari ---\n";
+	hataKontrol<InvalidPolicyException>([&]() { oop.startGrading(); }, "Politika olmadan startGrading reddi");
+	hataKontrol<InvalidPolicyException>([&]() { oop.setPolicy(nullptr); }, "setPolicy(nullptr) reddi");
 	oop.setPolicy(new LetterGrading());
+	testKontrol(oop.getPolicy() != nullptr, "LetterGrading politikasi atandi");
 
-	// değerlendirme ekleme ve ağırlık kontrolü
-	try {
-		oop.addAssessment(nullptr);
-		cout << "HATA: nullptr degerlendirme kabul edildi\n";
-	}
-	catch (const SystemException&) {}
-
+	hataKontrol<SystemException>([&]() { oop.addAssessment(nullptr); }, "addAssessment(nullptr) reddi");
 	oop.addAssessment(new Exam("Vize", 30, 0));
 	oop.addAssessment(new Homework("Odev", 20, 10));
 
-	// toplam ağırlık 50 iken startGrading hata vermeli
-	try {
-		oop.startGrading();
-		cout << "HATA: agirlik 100 degilken startGrading calisti\n";
-	}
-	catch (const InvalidWeightException&) {}
+	hataKontrol<InvalidWeightException>([&]() { oop.startGrading(); }, "Toplam agirlik 50 (!= 100) iken startGrading reddi");
 
-	// toplam ağırlığı 100'ü aşan değerlendirme reddedilmeli
 	Exam* fazla = new Exam("Fazla", 60, 0);
-	try {
-		oop.addAssessment(fazla);
-		cout << "HATA: toplam agirlik 100'u asti\n";
-	}
-	catch (const InvalidWeightException&) {}
+	hataKontrol<InvalidWeightException>([&]() { oop.addAssessment(fazla); }, "Toplam agirlik > 100 reddi");
 	delete fazla;
 
 	oop.addAssessment(new Exam("Final", 50, 40));
+	testKontrol(oop.getAssessments().size() == 3, "3 degerlendirme ile toplam agirlik 100 oldu");
 
-	// öğrenci kayıt, çift kayıt, kapasite ve drop
-	try {
-		oop.enroll(nullptr);
-		cout << "HATA: nullptr ogrenci kaydedildi\n";
-	}
-	catch (const StudentNotFoundException&) {}
+	cout << "\n--- 3. Kayit, Cift Kayit, Kapasite ve Drop Kurallari ---\n";
+	hataKontrol<StudentNotFoundException>([&]() { oop.enroll(nullptr); }, "enroll(nullptr) reddi");
 
 	oop.enroll(&s1);
 	oop.enroll(&s2);
+	testKontrol(oop.hasStudent(1001) && oop.hasStudent(1002) && !oop.hasStudent(1003),
+		"hasStudent kayitli/kayitsiz ogrenci kontrolu");
 
-	if (!oop.hasStudent(1001) || !oop.hasStudent(1002) || oop.hasStudent(1003)) {
-		cout << "HATA: hasStudent yanlis dondu\n";
-	}
-
-	try {
-		oop.enroll(&s1);
-		cout << "HATA: ayni ogrenci ikinci kez kaydedildi\n";
-	}
-	catch (const DuplicateEnrollmentException&) {}
-
-	try {
-		oop.enroll(&s3);
-		cout << "HATA: kapasite dolu olmasina ragmen kayit yapildi\n";
-	}
-	catch (const CapacityExceededException&) {}
-
-	try {
-		oop.drop(9999);
-		cout << "HATA: kayitli olmayan ogrenci drop edildi\n";
-	}
-	catch (const StudentNotFoundException&) {}
+	hataKontrol<DuplicateEnrollmentException>([&]() { oop.enroll(&s1); }, "Ayni ogrenci cift kayit reddi");
+	hataKontrol<CapacityExceededException>([&]() { oop.enroll(&s3); }, "Kapasite dolu (2/2) kayit reddi");
+	hataKontrol<StudentNotFoundException>([&]() { oop.drop(9999); }, "Kayitli olmayan ogrenci drop reddi");
 
 	oop.drop(1002);
-	if (oop.hasStudent(1002)) {
-		cout << "HATA: drop sonrasi ogrenci hala kayitli\n";
-	}
+	testKontrol(!oop.hasStudent(1002), "drop sonrasi ogrenci kaydi silindi");
 	oop.enroll(&s2);
+	testKontrol(oop.hasStudent(1002), "Ogrenci tekrar derse kaydedildi");
 
-	// Open durumunda not girişi ve kesinleştirme yapılamamalı
-	try {
-		oop.enterScore(1001, 0, 70);
-		cout << "HATA: Open durumunda not girildi\n";
-	}
-	catch (const InvalidCourseStatusException&) {}
+	cout << "\n--- 4. Durum Gecisi Kurallari (Open -> Grading -> Finalized) ---\n";
+	hataKontrol<InvalidCourseStatusException>([&]() { oop.enterScore(1001, 0, 70); }, "Open durumunda enterScore reddi");
+	hataKontrol<InvalidCourseStatusException>([&]() { oop.finalizeGrades(); }, "Open durumunda finalizeGrades reddi");
 
-	try {
-		oop.finalizeGrades();
-		cout << "HATA: Open durumunda finalizeGrades calisti\n";
-	}
-	catch (const InvalidCourseStatusException&) {}
-
-	// Open -> Grading geçişi
 	oop.startGrading();
-	if (oop.getStatus() != CourseStatus::Grading) {
-		cout << "HATA: durum Grading olmadi\n";
-	}
+	testKontrol(oop.getStatus() == CourseStatus::Grading, "startGrading ile Open -> Grading gecisi");
 
-	// Grading durumunda yapı ve kayıt değişiklikleri kapalı olmalı
 	Exam* gecSinav = new Exam("Gec", 10, 0);
-	try {
-		oop.addAssessment(gecSinav);
-		cout << "HATA: Grading durumunda degerlendirme eklendi\n";
-	}
-	catch (const InvalidCourseStatusException&) {}
+	hataKontrol<InvalidCourseStatusException>([&]() { oop.addAssessment(gecSinav); }, "Grading durumunda addAssessment reddi");
 	delete gecSinav;
 
 	GradingPolicy* gecPolitika = new PassFailGrading();
-	try {
-		oop.setPolicy(gecPolitika);
-		cout << "HATA: Grading durumunda politika degisti\n";
-	}
-	catch (const InvalidCourseStatusException&) {}
+	hataKontrol<InvalidCourseStatusException>([&]() { oop.setPolicy(gecPolitika); }, "Grading durumunda setPolicy reddi");
 	delete gecPolitika;
 
-	try {
-		oop.enroll(&s3);
-		cout << "HATA: Grading durumunda kayit yapildi\n";
-	}
-	catch (const InvalidCourseStatusException&) {}
+	hataKontrol<InvalidCourseStatusException>([&]() { oop.enroll(&s3); }, "Grading durumunda enroll reddi");
+	hataKontrol<InvalidCourseStatusException>([&]() { oop.drop(1001); }, "Grading durumunda drop reddi");
 
-	try {
-		oop.drop(1001);
-		cout << "HATA: Grading durumunda drop yapildi\n";
-	}
-	catch (const InvalidCourseStatusException&) {}
+	cout << "\n--- 5. Not Girisi, Dogrulama ve Kesinlestirme ---\n";
+	hataKontrol<InvalidScoreException>([&]() { oop.enterScore(1001, -1, 50); }, "Negatif indeks reddi");
+	hataKontrol<InvalidScoreException>([&]() { oop.enterScore(1001, 3, 50); }, "Tasan indeks reddi");
+	hataKontrol<InvalidScoreException>([&]() { oop.enterScore(1001, 0, 105); }, "Exam 100 ustu not reddi");
+	hataKontrol<InvalidScoreException>([&]() { oop.enterScore(1001, 1, 12); }, "Homework maxScore ustu not reddi");
+	hataKontrol<InvalidScoreException>([&]() { oop.enterScore(1001, 1, -1); }, "Negatif not reddi");
+	hataKontrol<StudentNotFoundException>([&]() { oop.enterScore(9999, 0, 50); }, "Kayitsiz ogrenciye not girisi reddi");
 
-	// hatalı not girişleri
-	try {
-		oop.enterScore(1001, -1, 50);
-		cout << "HATA: negatif indeks kabul edildi\n";
-	}
-	catch (const InvalidScoreException&) {}
-
-	try {
-		oop.enterScore(1001, 3, 50);
-		cout << "HATA: tasan indeks kabul edildi\n";
-	}
-	catch (const InvalidScoreException&) {}
-
-	try {
-		oop.enterScore(1001, 0, 105);
-		cout << "HATA: 100 ustu sinav notu kabul edildi\n";
-	}
-	catch (const InvalidScoreException&) {}
-
-	try {
-		oop.enterScore(1001, 1, 12);
-		cout << "HATA: odev maxScore ustu not kabul edildi\n";
-	}
-	catch (const InvalidScoreException&) {}
-
-	try {
-		oop.enterScore(1001, 1, -1);
-		cout << "HATA: negatif not kabul edildi\n";
-	}
-	catch (const InvalidScoreException&) {}
-
-	try {
-		oop.enterScore(9999, 0, 50);
-		cout << "HATA: kayitsiz ogrenciye not girildi\n";
-	}
-	catch (const StudentNotFoundException&) {}
-
-	// not girişi (Ali: 67.00 -> DC, Ayse: 63.00 ama final < 40 -> FF)
+	// Ali: 70*0.30 + 8*2.0 + 60*0.50 = 67.00 -> DC
 	oop.enterScore(1001, 0, 70);
 	oop.enterScore(1001, 1, 8);
 	oop.enterScore(1001, 2, 60);
 
+	// Ayse: 85*0.30 + 10*2.0 + 35*0.50 = 63.00 ama Final < 40 (minScore) -> FF
 	oop.enterScore(1002, 0, 85);
 	oop.enterScore(1002, 1, 10);
 	oop.enterScore(1002, 2, 35);
 
-	// Grading -> Finalized geçişi
 	oop.finalizeGrades();
-	if (oop.getStatus() != CourseStatus::Finalized) {
-		cout << "HATA: durum Finalized olmadi\n";
-	}
+	testKontrol(oop.getStatus() == CourseStatus::Finalized, "finalizeGrades ile Grading -> Finalized gecisi");
 
-	// Finalized sonrası değişiklik yapılamamalı
-	try {
-		oop.enterScore(1001, 0, 90);
-		cout << "HATA: Finalized durumunda not girildi\n";
-	}
-	catch (const InvalidCourseStatusException&) {}
-
-	try {
-		oop.finalizeGrades();
-		cout << "HATA: Finalized durumunda tekrar finalizeGrades calisti\n";
-	}
-	catch (const InvalidCourseStatusException&) {}
+	hataKontrol<InvalidCourseStatusException>([&]() { oop.enterScore(1001, 0, 90); }, "Finalized durumunda enterScore reddi");
+	hataKontrol<InvalidCourseStatusException>([&]() { oop.finalizeGrades(); }, "Finalized durumunda tekrar finalizeGrades reddi");
 
 	const auto& kayitlar = oop.getEnrollments();
-	if (fabs(kayitlar[0].getAverage() - 67.0) > 1e-9 || kayitlar[0].getLetterGrade() != "DC") {// 21 + 16 + 30 = 67
-		cout << "HATA: Ali Kaya not hesabi yanlis\n";
-	}
-	if (fabs(kayitlar[1].getAverage() - 63.0) > 1e-9 || kayitlar[1].getLetterGrade() != "FF") {// 25.5 + 20 + 17.5 = 63
-		cout << "HATA: Ayse Demir baraj/not hesabi yanlis\n";
-	}
+	testKontrol(fabs(kayitlar[0].getAverage() - 67.0) < 1e-9 && kayitlar[0].getLetterGrade() == "DC",
+		"Ali Kaya ortalama 67.00 ve harf notu DC");
+	testKontrol(fabs(kayitlar[1].getAverage() - 63.0) < 1e-9 && kayitlar[1].getLetterGrade() == "FF",
+		"Ayse Demir ortalama 63.00 ve Final minScore barajindan FF");
 
-	// PassFailGrading, bonuslu proje (100 siniri) ve girilmemis not testi
+	cout << "\n--- 6. PassFailGrading, Bonus Siniri ve Yazdirma Ciktisi ---\n";
 	Course seminer(102, "Proje Semineri", 2, 5, &inst, new PassFailGrading());
 	seminer.addAssessment(new Project("Proje", 60, 10));
 	seminer.addAssessment(new Exam("Sunum", 40, 0));
@@ -266,18 +160,16 @@ int main() {
 
 	seminer.enterScore(1001, 0, 110);
 	seminer.enterScore(1001, 1, 100);
-	// s3 icin not girilmedi (0 sayilmali)
+	// s3 icin not girilmedi -> 0.00 sayilmali
 	seminer.finalizeGrades();
 
 	const auto& semKayitlar = seminer.getEnrollments();
-	if (fabs(semKayitlar[0].getAverage() - 100.0) > 1e-9 || semKayitlar[0].getLetterGrade() != "YT") {
-		cout << "HATA: bonuslu ortalama veya YT yanlis\n";
-	}
-	if (fabs(semKayitlar[1].getAverage() - 0.0) > 1e-9 || semKayitlar[1].getLetterGrade() != "YZ") {
-		cout << "HATA: girilmemis not veya YZ yanlis\n";
-	}
+	testKontrol(fabs(semKayitlar[0].getAverage() - 100.0) < 1e-9 && semKayitlar[0].getLetterGrade() == "YT",
+		"Bonuslu ortalama 100.00 ustune cikmadi ve YT aldi");
+	testKontrol(fabs(semKayitlar[1].getAverage() - 0.0) < 1e-9 && semKayitlar[1].getLetterGrade() == "YZ",
+		"Girilmemis not 0.00 sayildi ve YZ aldi");
 
-	// yazdırma fonksiyonları
+	cout << "\n--- Ornek Ders ve Not Listesi Ciktilari ---\n";
 	oop.printProperties();
 	cout << "\n";
 	oop.printStudentGrade(1001);
@@ -286,6 +178,9 @@ int main() {
 	cout << "\n";
 	seminer.printGradeList();
 
-	cout << "\nTestler tamamlandi.\n";
-	return 0;
+	cout << "\n========================================\n";
+	cout << "Gecen test: " << gecen << " | Kalan test: " << kalan << "\n";
+	cout << "========================================\n";
+
+	return kalan == 0 ? 0 : 1;
 }

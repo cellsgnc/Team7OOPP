@@ -152,7 +152,9 @@
     <ClCompile Include="PassFailGrading.cpp" />
     <ClCompile Include="Project.cpp" />
     <ClCompile Include="Student.cpp" />
-    <ClCompile Include="TestCourse.cpp" />
+    <ClCompile Include="TestCourse.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="User.cpp" />
   </ItemGroup>
   <ItemGroup>
