@@ -9,10 +9,10 @@
 #include "Student.h"
 #include "Course.h"
 #include "Enrollment.h"
+#include "Exceptions.h"
 
 #include <string>
 #include <vector>
-#include <stdexcept>
 
 // Verilen dersin enrollment listesini tarayarak öğrencinin o derse kayıtlı olup olmadığına bakarız ve kontrol ederiz.
 
@@ -32,7 +32,7 @@ static bool ogrenciKayitliMi(const Course* ders, int ogrenciID) {
 // Constructor: Bölüm adı olmak zorunda eğer boşsa hata fırlattırıp nesne oluşumunu engelleriz.
 Department::Department(const std::string& name) {
     if (name.empty()) {
-        throw std::invalid_argument("Bolum adi bos olamaz.");
+        throw SystemException("Bolum adi bos olamaz.");
     }
     this->name = name;
 }
@@ -58,16 +58,16 @@ std::string Department::getName() const {
 // Null pointer ile aynı ID ve aynı kullanıcı adına sahip olma durumlarını kontrol ederiz.
 void Department::addUser(User* user) {
     if (user == nullptr) {
-        throw std::invalid_argument("Bos kullanici eklenemez.");
+        throw SystemException("Bos kullanici eklenemez.");
     }
 
     // Burada aynı id ve kullanıcı ismi kullanılıp kullanılmadığını kontrol ederiz.
     for (int i = 0; i < (int)users.size(); i++) {
         if (users[i]->getID() == user->getID()) {
-            throw std::runtime_error("Bu ID zaten kullaniliyor.");
+            throw SystemException("Bu ID zaten kullaniliyor.");
         }
         if (users[i]->getUsername() == user->getUsername()) {
-            throw std::runtime_error("Bu kullanici adi zaten kullaniliyor.");
+            throw SystemException("Bu kullanici adi zaten kullaniliyor.");
         }
     }
     //Eğer kontrollerden geçerse listeye aşağıda ekleriz.
@@ -78,11 +78,11 @@ void Department::addUser(User* user) {
 // Null pointer ile derse ait ID'nin çakışıp çakışmadığına bakar (Aynı ID durumları)
 void Department::addCourse(Course* course) {
     if (course == nullptr) {
-        throw std::invalid_argument("Bos ders eklenemez.");
+        throw SystemException("Bos ders eklenemez.");
     }
     // Tekrar arama döngüsü yazmak yerine Department.h içindeki findByID template'ini kullanıyoruz. Böylece işimizi kolaylaştırmış oluyor.
     if (findByID(courses, course->getID()) != nullptr) {
-        throw std::runtime_error("Bu ID'ye sahip ders zaten var.");
+        throw SystemException("Bu ID'ye sahip ders zaten var.");
     }
     courses.push_back(course);
 }
@@ -105,7 +105,7 @@ User* Department::login(const std::string& user, const std::string& pass) const 
             return users[i];
         }
     }
-    throw std::runtime_error("Kullanici adi veya sifre hatali.");
+    throw InvalidLoginException("Kullanici adi veya sifre hatali.");
 }
 
 // Verilen courseID ile dersi findByID template fonksiyonunu kullanarak arar.
@@ -114,7 +114,7 @@ Course* Department::findCourse(int courseID) const {
     Course* ders = findByID(courses, courseID);
 
     if (ders == nullptr) {
-        throw std::runtime_error("Ders bulunamadi: " + std::to_string(courseID));
+        throw CourseNotFoundException("Ders bulunamadi: " + std::to_string(courseID));
     }
     return ders;
 }
@@ -125,7 +125,7 @@ User* Department::findUser(int userID) const {
     User* kullanici = findByID(users, userID);
 
     if (kullanici == nullptr) {
-        throw std::runtime_error("Kullanici bulunamadi: " + std::to_string(userID));
+        throw SystemException("Kullanici bulunamadi: " + std::to_string(userID));
     }
     return kullanici;
 }
@@ -134,7 +134,7 @@ User* Department::findUser(int userID) const {
 // Kayıt öncesi null kontrolü, çift kayıt kontrolü ve maksimum kredi sınırı kontrolü yapılır.
 void Department::enroll(Student* s, int courseID) {
     if (s == nullptr) {
-        throw std::invalid_argument("Gecersiz ogrenci.");
+        throw StudentNotFoundException("Gecersiz ogrenci.");
     }
 
     // Dersi bul yoksa hata fırlat
@@ -142,7 +142,7 @@ void Department::enroll(Student* s, int courseID) {
 
     //  Öğrenci aynı derse en fazla bir kez kayıt olabilir bu yüzden bunun burada kontrolü yapılır.
     if (ogrenciKayitliMi(ders, s->getID())) {
-        throw std::runtime_error("Bu derse zaten kayitlisiniz.");
+        throw DuplicateEnrollmentException("Bu derse zaten kayitlisiniz.");
     }
 
     // Öğrencinin mevcut kredisi ve yeni dersin kredisi maxCredits'i geçemez bu yüzden burada maxCrediti geçip geçmediği kontrol edilir.
@@ -150,7 +150,7 @@ void Department::enroll(Student* s, int courseID) {
     int yeniToplam = mevcutKredi + ders->getCredits();
 
     if (yeniToplam > s->getMaxCredits()) {
-        throw std::runtime_error("Kredi siniri asiliyor! (" +std::to_string(yeniToplam) + "/" +std::to_string(s->getMaxCredits()) + ")");
+        throw CreditLimitExceededException("Kredi siniri asiliyor! (" +std::to_string(yeniToplam) + "/" +std::to_string(s->getMaxCredits()) + ")");
     }
 
     // Kapasite ve dersin Open durumunda olup olmadığına bakılıp Course::enroll içinde  kontrol edilip kayıt tamamlanır.

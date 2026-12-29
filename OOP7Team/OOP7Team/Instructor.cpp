@@ -11,11 +11,11 @@
 #include "Project.h"
 #include "LetterGrading.h"
 #include "PassFailGrading.h"
+#include "Exceptions.h"
 
 #include <iostream>
 #include <string>
 #include <vector>
-#include <stdexcept>
 
 //  Kullanıcıdan ders ID'si alır, dersi bulur ve bu hocaya ait mi kontrol eder.
 // Başka bir hocanın dersinde işlem yapılmasını engellemek için static olarak sadece bu dosyada kullanılır.
@@ -30,7 +30,7 @@ static Course* kendiDersiniBul(Department& dept, const Instructor* hoca) {
     // Dersin hocası atanmamışsa veya ID bu hocayla uyuşmuyorsa işleme izin vermez.
     if (ders->getInstructor() == nullptr ||
         ders->getInstructor()->getID() != hoca->getID()) {
-        throw std::runtime_error("Bu ders size ait degil!");
+        throw UnauthorizedActionException("Bu ders size ait degil!");
     }
     return ders;
 }
@@ -40,7 +40,7 @@ Instructor::Instructor(int userID, const std::string& name,const std::string& us
     : User(userID, name, username, password)
 {
     if (title.empty()) {
-        throw std::invalid_argument("Unvan bos olamaz.");
+        throw SystemException("Unvan bos olamaz.");
     }
     this->title = title;
 }
@@ -57,7 +57,7 @@ std::string Instructor::getTitle() const {
 // Akademik unvanı günceller ve boş string girilirse hata fırlatır
 void Instructor::setTitle(const std::string& title) {
     if (title.empty()) {
-        throw std::invalid_argument("Unvan bos olamaz.");
+        throw SystemException("Unvan bos olamaz.");
     }
     this->title = title;
 }
@@ -163,7 +163,7 @@ void Instructor::showMenu(Department& dept) {
                     yeni = new Project(ad, agirlik, bonus);
                 }
                 else {
-                    throw std::invalid_argument("Gecersiz tur secimi.");
+                    throw InvalidInputException("Gecersiz tur secimi.");
                 }
 
                 // Ekleme sırasında ağırlık 100'ü aşarsa veya ders Open değilse addAssessment hata fırlatır.
@@ -197,7 +197,7 @@ void Instructor::showMenu(Department& dept) {
                     politika = new PassFailGrading();
                 }
                 else {
-                    throw std::invalid_argument("Gecersiz politika secimi.");
+                    throw InvalidInputException("Gecersiz politika secimi.");
                 }
 
                 // Politika ataması başarısız olursa  belleği temizleyip hatayı yukarı iletir.

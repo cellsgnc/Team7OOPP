@@ -4,9 +4,9 @@
 // Öğrenci ve öğretim elemanlarının ortak bilgileri ve sisteme giriş kontrolü burada tutuluyor.
 
 #include "User.h"
+#include "Exceptions.h"
 
 #include <string>
-#include <stdexcept>
 
 // İnitializer list ile alanları direkt dolduruyoruz.
 // Sonrasında hatalı veya boş bilgiyle kullanıcı oluşturulmasın diye tek tek kontrol ediyoruz.
@@ -15,16 +15,16 @@ User::User(int userID, const std::string& name, const std::string& username, con
 {
 	// ID 0 veya negatif olamaz, pozitif bir sayı olmak zorunda
 	if (userID <= 0)
-		throw std::invalid_argument("UserID pozitif bir sayı olmak zorunda. Pozitif bir sayı giriniz");
+		throw SystemException("UserID pozitif bir sayı olmak zorunda. Pozitif bir sayı giriniz");
 	// Ad soyad boş bırakılırsa hata fırlat
 	if (name.empty())
-		throw std::invalid_argument("Ad kısmı boş olamaz. Ad kısmını doldurunuz");
+		throw SystemException("Ad kısmı boş olamaz. Ad kısmını doldurunuz");
 	// Giriş yapabilmek için kullanıcı adı boş olamaz.Boş bırakılırsa hata fırlat
 	if (username.empty())
-		throw std::invalid_argument("Kullanıcı adı kısmı boş olamaz Kullanıcı adı kısmını doldurunuz");
+		throw SystemException("Kullanıcı adı kısmı boş olamaz Kullanıcı adı kısmını doldurunuz");
 	// Giriş yapabilmek için kullanıcı adı boş olamaz.Boş bırakılırsa hata fırlat
 	if (password.empty())
-		throw std::invalid_argument("Şifreniz olmadan sisteme giriş sağlamayamazsınız. Şifrenizi giriniz.");
+		throw SystemException("Şifreniz olmadan sisteme giriş sağlamayamazsınız. Şifrenizi giriniz.");
 
 }
 

@@ -9,11 +9,11 @@
 #include "CourseStatus.h"
 #include "Department.h"
 #include "Enrollment.h"
+#include "Exceptions.h"
 
 #include <limits>
 #include <iostream>
 #include <iomanip>
-#include <stdexcept>
 #include <string>
 
 // Constructor: önce üst sınıf olan User'ın constructor'ını çağırır,
@@ -23,7 +23,7 @@ Student::Student(int userID, const std::string& name, const std::string& usernam
 {
 	// Öğrencinin dönemlik kredi limiti 0 veya negatif olamaz
 	if (maxCredits <= 0)
-		throw std::invalid_argument("0 ve negatif bir krediye sahip olamazsınız");
+		throw SystemException("0 ve negatif bir krediye sahip olamazsınız");
 }
 
 // Öğrenciye ait ayrıca dinamik bellek tutulmadığı için default destructor yeterli
@@ -38,7 +38,7 @@ int Student::getMaxCredits() const {
 // Geçersiz değer gelirse mevcut maxCredits bozulmadan hata fırlatılır.
 void Student::setMaxCredits(int maxCredits) {
 	if (maxCredits <= 0) {
-		throw std::invalid_argument("0 ve negatif bir krediye sahip olamazsınız");
+		throw SystemException("0 ve negatif bir krediye sahip olamazsınız");
 	}
 	this->maxCredits = maxCredits;
 }
