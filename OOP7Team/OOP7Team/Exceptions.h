@@ -1,9 +1,9 @@
 /*
  * Dosya: Exceptions.h
  * Yazar: Celil SİĞİNÇ
- * Tarih: 24.12.2026
- * Aciklama: Ders Kayit ve Not Sistemi icin standart C++ tabanli ozel istisna
- *           (exception) siniflarini tanimlar. Sistemdeki tum is kurali
+ * Tarih: 25.12.2026
+ * Aciklama: Ders Kayit ve Not Sistemi icin standart C++ tabanli 
+ *           exception siniflarini tanimlar. Sistemdeki tum is kurali
  *           ihlalleri ve kullanici giris hatalari bu siniflarla yonetilir.
  */
 

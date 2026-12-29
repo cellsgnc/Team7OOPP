@@ -1,7 +1,7 @@
 ﻿/*
  * Dosya: OOP7Team.cpp
  * Yazar: Celil SİĞİNÇ
- * Tarih: 24.12.2026
+ * Tarih: 26.12.2026
  * Aciklama: Ders Kayit ve Not Sistemi ana giris noktasi (main).
  *           Gereksinimlere uygun baslangic verilerini (en az 2 ogretim elemani,
  *           5 ogrenci, 4 ders, her derste en az 3 degerlendirme, tum degerlendirme
@@ -84,16 +84,14 @@ void initializeSampleData(Department& dept) {
 
 int main() {
     try {
+        //department nesnesi:
         Department department("Bilgisayar Muhendisligi");
         initializeSampleData(department);
 
         Menu menu(department);
         menu.run();
     }
-    catch (const SystemException& ex) {
-        std::cerr << "[Kritik Sistem Hatasi] " << ex.what() << "\n";
-        return 1;
-    }
+    //Beklenmeyen hataları yakalama:
     catch (const std::exception& ex) {
         std::cerr << "[Beklenmeyen Hata] " << ex.what() << "\n";
         return 1;

@@ -18,13 +18,19 @@
 
 Menu::Menu(Department& dept) : department(dept) {}
 
-// Ekran temizleyici:
+// Ekran temizleyici ve bekleme yardimcisi:
 void Menu::clearScreen() const {
 #ifdef _WIN32
     std::system("cls");
 #else
     std::system("clear");
 #endif
+}
+
+void Menu::waitForEnter() const {
+    std::cout << "\nDevam etmek icin Enter'a basiniz...";
+    std::string dummy;
+    std::getline(std::cin, dummy);
 }
 
 // Girdi okuyucular:
@@ -75,6 +81,7 @@ void Menu::run() {
                 break;
             case 2:
                 listAllCourses();
+                waitForEnter();
                 break;
             case 3:
                 std::cout << "Sistemden cikis yapiliyor. Iyi gunler!\n\n";
@@ -86,9 +93,11 @@ void Menu::run() {
         }
         catch (const SystemException& ex) {
             std::cout << "[Hata] " << ex.what() << "\n\n";
+            waitForEnter();
         }
         catch (const std::exception& ex) {
             std::cout << "[Beklenmeyen Hata] " << ex.what() << "\n\n";
+            waitForEnter();
         }
     }
 }
