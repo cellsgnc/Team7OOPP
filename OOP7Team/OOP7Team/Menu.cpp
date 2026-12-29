@@ -2,28 +2,23 @@
  * Dosya: Menu.cpp
  * Yazar: Celil SİĞİNÇ
  * Tarih: 24.12.2026
- * Aciklama: Menu sinifinin gercekleme dosyasi. Ana Menu, Ogrenci Menusu ve
- *           Ogretim Elemani Menusu islemlerini, girdi dogrulamalarini ve
- *           try-catch hata yonetimini icerir.
+ * Aciklama: Menu sinifinin gercekleme dosyasi. Ana Menu, giris ve ders
+ *           listeleme islemlerini, girdi dogrulamalarini ve try-catch
+ *           hata yonetimini icerir. Rol bazli menuler polimorfik olarak
+ *           User::showMenu() uzerinden acilir.
  */
 
 #include "Menu.h"
 #include "Exceptions.h"
-#include "Exam.h"
-#include "Homework.h"
-#include "Project.h"
-#include "LetterGrading.h"
-#include "PassFailGrading.h"
 
 #include <iostream>
-#include <iomanip>
 #include <limits>
 #include <vector>
 #include <cstdlib>
 
 Menu::Menu(Department& dept) : department(dept) {}
 
-//ekran temizleyici:
+// Ekran temizleyici:
 void Menu::clearScreen() const {
 #ifdef _WIN32
     std::system("cls");
@@ -32,7 +27,7 @@ void Menu::clearScreen() const {
 #endif
 }
 
-//Girdi okuyucular:
+// Girdi okuyucular:
 
 int Menu::readInt(const std::string& prompt) const {
     std::cout << prompt;
@@ -40,19 +35,7 @@ int Menu::readInt(const std::string& prompt) const {
     if (!(std::cin >> value)) {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        throw InvalidInputException("Gecersiz tam sayi girisi   .");
-    }
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-    return value;
-}
-
-double Menu::readDouble(const std::string& prompt) const {
-    std::cout << prompt;
-    double value;
-    if (!(std::cin >> value)) {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        throw InvalidInputException("Gecersiz ondalikli sayi girisi.");
+        throw InvalidInputException("Gecersiz tam sayi girisi.");
     }
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     return value;
@@ -70,17 +53,7 @@ std::string Menu::readString(const std::string& prompt) const {
     return value;
 }
 
-std::string Menu::readLine(const std::string& prompt) const {
-    std::cout << prompt;
-    std::string value;
-    std::getline(std::cin, value);
-    if (value.empty()) {
-        throw InvalidInputException("Bos giris yapilamaz.");
-    }
-    return value;
-}
-
-// Ana menü:
+// Ana menu:
 
 void Menu::run() {
     bool running = true;
@@ -117,7 +90,6 @@ void Menu::run() {
         catch (const std::exception& ex) {
             std::cout << "[Beklenmeyen Hata] " << ex.what() << "\n\n";
         }
-       
     }
 }
 
@@ -131,9 +103,9 @@ void Menu::handleLogin() {
     }
 
     std::cout << "Hos geldiniz, " << user->getName()
-    << " (" << user->getRole() << ")\n";
+              << " (" << user->getRole() << ")\n";
 
-    // polymorphism menü çağırma:
+    // Polymorphism menu cagirma:
     user->showMenu(department);
 }
 
@@ -145,281 +117,9 @@ void Menu::listAllCourses() const {
         return;
     }
 
-    for (Course* course : courses) 
-        if (course != nullptr) course->printProperties();
-}
-
-// Öğrenci Menü:
-
-void Menu::showStudentMenu(Student* student) {
-    if (student == nullptr) throw StudentNotFoundException("Gecersiz ogrenci oturumu.");
-
-    bool loggedIn = true;
-    while (loggedIn) {
-        std::cout << "\n------------------------------\n";
-        std::cout << "        Ogrenci Menusu        \n";
-        std::cout << "------------------------------\n";
-        std::cout << "1. Dersleri listele\n";
-        std::cout << "2. Derse kaydol\n";
-        std::cout << "3. Dersi birak\n";
-        std::cout << "4. Derslerimi ve notlarimi goster\n";
-        std::cout << "5. Oturumu kapat\n\n";
-
-        try {
-            int choice = readInt("Seciminiz: ");
-            switch (choice) {
-            case 1:
-                listAllCourses();
-                break;
-            case 2:
-                handleEnrollCourse(student);
-                break;
-            case 3:
-                handleDropCourse(student);
-                break;
-            case 4:
-                showStudentCoursesAndGrades(student);
-                break;
-            case 5:
-                std::cout << "Oturum kapatildi.\n\n";
-                loggedIn = false;
-                break;
-            default:
-                throw InvalidInputException("Lutfen 1 ile 5 arasinda bir secim yapiniz.");
-            }
-        }
-        catch (const SystemException& ex) {
-            std::cout << "[Hata] " << ex.what() << "\n";
-        }
-        catch (const std::exception& ex) {
-            std::cout << "[Beklenmeyen Hata] " << ex.what() << "\n";
-        }
-    }
-}
-
-void Menu::handleEnrollCourse(Student* student) {
-    int courseID = readInt("\nDers kimligi: ");
-    Course* course = department.findCourse(courseID);
-    if (course == nullptr) throw CourseNotFoundException();
-
-    department.enroll(student, courseID);
-
-    std::cout << course->getID() << " " << course->getName()
-    << " (" << course->getCredits() << " kredi) dersine kaydoldunuz.\n";
-
-    std::cout << "Toplam kredi: " << department.totalCredits(student->getID())
-    << "/" << student->getMaxCredits() << "\n";
-}
-
-void Menu::handleDropCourse(Student* student) {
-    int courseID = readInt("\nBirakmak istediginiz ders kimligi: ");
-    Course* course = department.findCourse(courseID);
-    if (course == nullptr) throw CourseNotFoundException();
-
-    course->drop(student->getID());
-    std::cout << course->getID() << " " << course->getName()
-    << " dersini biraktiniz.\n";
-    std::cout << "Guncel toplam kredi: " << department.totalCredits(student->getID())
-    << "/" << student->getMaxCredits() << "\n";
-}
-
-void Menu::showStudentCoursesAndGrades(Student* student) const {
-    std::cout << "\n--- Derslerim ve Notlarim ---\n";
-    student->printProperties();
-
-    std::cout << "Toplam Kredi: " << department.totalCredits(student->getID())
-    << "/" << student->getMaxCredits() << "\n\n";
-
-    bool foundAny = false;
-    for (Course* course : department.getCourses()) {
-        if (course != nullptr && course->hasStudent(student->getID())) {
-            foundAny = true;
-            course->printStudentGrade(student->getID());
-        }
-    }
-
-    if (!foundAny) std::cout << "Henuz kayitli oldugunuz bir ders bulunmamaktadir.\n";
-}
-
-// Öğretici Menü:
-
-void Menu::showInstructorMenu(Instructor* instructor) {
-    if (instructor == nullptr) throw UnauthorizedActionException("Gecersiz ogretim elemani oturumu.");
-
-    bool loggedIn = true;
-    while (loggedIn) {
-        std::cout << "\n------------------------------\n";
-        std::cout << "    Ogretim Elemani Menusu    \n";
-        std::cout << "------------------------------\n";
-        std::cout << "1. Derslerimi goster\n";
-        std::cout << "2. Degerlendirme ekle\n";
-        std::cout << "3. Notlandirma politikasini degistir\n";
-        std::cout << "4. Not girisini baslat\n";
-        std::cout << "5. Not gir\n";
-        std::cout << "6. Notlari kesinlestir\n";
-        std::cout << "7. Not listesini goster\n";
-        std::cout << "8. Oturumu kapat\n";
-
-        try {
-            int choice = readInt("Seciminiz: ");
-            switch (choice) {
-            case 1:
-                showInstructorCourses(instructor);
-                break;
-            case 2:
-                handleAddAssessment(instructor);
-                break;
-            case 3:
-                handleChangeGradingPolicy(instructor);
-                break;
-            case 4:
-                handleStartGrading(instructor);
-                break;
-            case 5:
-                handleEnterScore(instructor);
-                break;
-            case 6:
-                handleFinalizeGrades(instructor);
-                break;
-            case 7:
-                handlePrintGradeList(instructor);
-                break;
-            case 8:
-                std::cout << "Oturum kapatildi.\n";
-                loggedIn = false;
-                break;
-            default:
-                throw InvalidInputException("Lutfen 1 ile 8 arasinda bir secim yapiniz.");
-            }
-        }
-        catch (const SystemException& ex) {
-            std::cout << "[Hata] " << ex.what() << "\n";
-        }
-        catch (const std::exception& ex) {
-            std::cout << "[Beklenmeyen Hata] " << ex.what() << "\n";
-        }
-    }
-}
-
-Course* Menu::selectInstructorCourse(Instructor* instructor) const {
-    int courseID = readInt("\nIslem yapilacak ders kimligi: ");
-    Course* course = department.findCourse(courseID);
-    if (course == nullptr) throw CourseNotFoundException();
-
-    // Ogretim elemani yalnizca kendi dersleri uzerinde islem yapabilir
-    if (course->getInstructor() != instructor) {
-        throw UnauthorizedActionException("Yalnizca kendi dersleriniz uzerinde islem yapabilirsiniz.");
-    }
-    return course;
-}
-
-void Menu::showInstructorCourses(Instructor* instructor) const {
-    std::cout << "\n--- Verdigim Dersler ---\n";
-    bool foundAny = false;
-    for (Course* course : department.getCourses()) {
-        if (course != nullptr && course->getInstructor() == instructor) {
-            foundAny = true;
+    for (Course* course : courses) {
+        if (course != nullptr) {
             course->printProperties();
         }
     }
-    if (!foundAny) {
-        std::cout << "Size atanmis bir ders bulunmamaktadir.\n";
-    }
-}
-
-void Menu::handleAddAssessment(Instructor* instructor) {
-    Course* course = selectInstructorCourse(instructor);
-
-    std::cout << "\nDegerlendirme Turu Seciniz:\n";
-    std::cout << "1. Sinav (Exam)\n";
-    std::cout << "2. Odev (Homework)\n";
-    std::cout << "3. Proje (Project)\n";
-
-    int type = readInt("Seciminiz: ");
-    std::string name = readLine("Degerlendirme adi (orn. Midterm): ");
-    double weight = readDouble("Agirlik (%): ");
-
-    Assessment* assessment = nullptr;
-    switch (type) {
-    case 1: {
-        double minScore = readDouble("Asgari gecme notu (yoksa 0): ");
-        assessment = new Exam(name, weight, minScore);
-        break;
-    }
-    case 2: {
-        double maxScore = readDouble("Odevin en yuksek notu (orn. 10): ");
-        assessment = new Homework(name, weight, maxScore);
-        break;
-    }
-    case 3: {
-        double bonusLimit = readDouble("Ek puan (bonus) siniri (orn. 10): ");
-        assessment = new Project(name, weight, bonusLimit);
-        break;
-    }
-    default:
-        throw InvalidInputException("Gecersiz degerlendirme turu.");
-    }
-
-    // addAssessment da hata oluşursa oluşan nesneyi temizleyerek bellek açığını kapatırız.
-    try {
-        course->addAssessment(assessment);
-        std::cout << "Degerlendirme basariyla eklendi.\n";
-    }
-    catch (...) {
-        delete assessment;
-        throw;
-    }
-}
-
-void Menu::handleChangeGradingPolicy(Instructor* instructor) {
-    Course* course = selectInstructorCourse(instructor);
-
-    std::cout << "\nNotlandirma Politikasi Seciniz:\n";
-    std::cout << "1. Harf Notu (LetterGrading: AA - FF)\n";
-    std::cout << "2. Gecer / Kalir (PassFailGrading: YT / YZ)\n";
-
-    int choice = readInt("Seciminiz: ");
-    GradingPolicy* policy = nullptr;
-    if (choice == 1) policy = new LetterGrading();
-    else if (choice == 2) policy = new PassFailGrading();
-    else throw InvalidInputException("Gecersiz notlandirma politikasi secimi.");
-
-    try {
-        course->setPolicy(policy);
-        std::cout << "Notlandirma politikasi guncellendi.\n";
-    }
-    catch (...) {
-        delete policy;
-        throw;
-    }
-}
-
-void Menu::handleStartGrading(Instructor* instructor) {
-    Course* course = selectInstructorCourse(instructor);
-    course->startGrading();
-    std::cout << course->getID() << " " << course->getName()
-    << " dersi icin not girisi baslatildi (Grading).\n";
-}
-
-void Menu::handleEnterScore(Instructor* instructor) {
-    Course* course = selectInstructorCourse(instructor);
-    int studentID = readInt("Ogrenci numarasi (userID): ");
-    int index = readInt("Degerlendirme indeksi (0'dan baslar): ");
-    double score = readDouble("Not: ");
-
-    course->enterScore(studentID, index, score);
-    std::cout << "Not basariyla kaydedildi.\n";
-}
-
-void Menu::handleFinalizeGrades(Instructor* instructor) {
-    Course* course = selectInstructorCourse(instructor);
-    course->finalizeGrades();
-    std::cout << course->getID() << " " << course->getName()
-    << " dersinin notlari kesinlestirildi (Finalized).\n";
-}
-
-void Menu::handlePrintGradeList(Instructor* instructor) const {
-    Course* course = selectInstructorCourse(instructor);
-    std::cout << "\n";
-    course->printGradeList();
 }
