@@ -59,8 +59,8 @@
     </ClCompile>
 
     <ClCompile Include="TestCourse.cpp">
-      <Filter>Kaynak Dosyaları</Filter>
-
+      <Filter>Kaynak Dosyalar</Filter>
+    </ClCompile>
     <ClCompile Include="Menu.cpp">
       <Filter>Kaynak Dosyalar</Filter>
     </ClCompile>
@@ -107,12 +107,12 @@
     </ClInclude>
 
     <ClInclude Include="CourseStatus.h">
-
+      <Filter>Üst Bilgi Dosyaları</Filter>
+    </ClInclude>
     <ClInclude Include="Menu.h">
       <Filter>Üst Bilgi Dosyaları</Filter>
     </ClInclude>
     <ClInclude Include="Exceptions.h">
-
       <Filter>Üst Bilgi Dosyaları</Filter>
     </ClInclude>
   </ItemGroup>
