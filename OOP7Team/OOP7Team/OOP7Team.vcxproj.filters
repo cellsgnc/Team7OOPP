@@ -57,6 +57,10 @@
     <ClCompile Include="PassFailGrading.cpp">
       <Filter>Kaynak Dosyalar</Filter>
     </ClCompile>
+
+    <ClCompile Include="TestCourse.cpp">
+      <Filter>Kaynak Dosyalar</Filter>
+    </ClCompile>
     <ClCompile Include="Menu.cpp">
       <Filter>Kaynak Dosyalar</Filter>
     </ClCompile>
@@ -99,6 +103,10 @@
       <Filter>Üst Bilgi Dosyaları</Filter>
     </ClInclude>
     <ClInclude Include="PassFailGrading.h">
+      <Filter>Üst Bilgi Dosyaları</Filter>
+    </ClInclude>
+
+    <ClInclude Include="CourseStatus.h">
       <Filter>Üst Bilgi Dosyaları</Filter>
     </ClInclude>
     <ClInclude Include="Menu.h">
